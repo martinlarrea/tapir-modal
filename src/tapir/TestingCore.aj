@@ -36,7 +36,7 @@ public aspect TestingCore {
     	mapMethodsToPreviousObjectState = new HashMap<String, ObjectState>();
     }
     
-    before() : (execution(* *.*.*(..) ) || execution(*.new(..))) && !within(TestingCore)  && !within(TestingSetup) {
+    before() : (execution(* *(..)) || execution(*.new(..))) && !within(TestingCore) && !within(TestingSetup) {
     	
     	if (theInterceptedCallisOfModalInterest(thisJoinPoint)) {
     		mapMethodsToPreviousObjectState.put(getObjectStateIdentifier(thisJoinPoint), retrieveObjectFields(thisJoinPoint));
@@ -51,7 +51,7 @@ public aspect TestingCore {
     	return the_class_must_be_tested(thisJoinPoint) && the_method_must_be_tested(thisJoinPoint);
     }
  
-    after() : (execution(* *.*.*(..) ) || execution(*.new(..))) && !within(TestingCore) {
+    after() : (execution(* *(..)) || execution(*.new(..))) && !within(TestingCore) {
 
     	if (the_class_must_be_tested(thisJoinPoint)) { 		
     		initSequence(thisJoinPoint);
@@ -302,4 +302,3 @@ public aspect TestingCore {
     }
     
 }
-

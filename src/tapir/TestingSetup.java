@@ -97,6 +97,24 @@ public class TestingSetup {
 		ti = new TestingInformation(ModalAccount.class.toString(), mapObjectsToCallSequence, mapMethodsToSymbols, mapAttributesToSymbols, pattern, regularExpression, matcher, false);
 		TestingCore.mapClassToTestingInformation.put(ModalAccount.class.toString(), ti);
 
+		// Spring Batch JobExecution lifecycle
+		mapObjectsToCallSequence = new HashMap<>();
+		mapMethodsToSymbols = new HashMap<>();
+		mapMethodsToSymbols.put("org.springframework.batch.core.job.JobExecution.<init>", "c");
+		mapMethodsToSymbols.put("org.springframework.batch.core.job.JobExecution.setStartTime", "s");
+		mapMethodsToSymbols.put("org.springframework.batch.core.job.JobExecution.setStatus", "t");
+		mapMethodsToSymbols.put("org.springframework.batch.core.job.JobExecution.upgradeStatus", "u");
+		mapMethodsToSymbols.put("org.springframework.batch.core.job.JobExecution.setExitStatus", "x");
+		mapMethodsToSymbols.put("org.springframework.batch.core.job.JobExecution.setEndTime", "e");
+		mapAttributesToSymbols = new HashMap<>();
+		mapAttributesToSymbols.put("org.springframework.batch.core.job.JobExecution.status", "b");
+		pattern = "c-:'b=STARTING';st-:'b=STARTED';(u|x)*:'b=COMPLETED';-e";
+		regularExpression = ModalPattern.compile(pattern);
+		matcher = regularExpression.matcher("");
+		ti = new TestingInformation("class org.springframework.batch.core.job.JobExecution",
+				mapObjectsToCallSequence, mapMethodsToSymbols, mapAttributesToSymbols, pattern,
+				regularExpression, matcher, false);
+		TestingCore.mapClassToTestingInformation.put("class org.springframework.batch.core.job.JobExecution", ti);
 	}
 	
 }
